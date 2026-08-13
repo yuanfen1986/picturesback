@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- 上传 zip 到备份服务器 -->
+    <uses-permission android:name="android.permission.INTERNET" />
+
+    <!--
+        注意：Xposed 模块代码运行在【目标 App 进程】里，读写照片用的是目标 App 的权限，
+        因此这里不声明存储权限——实际能力由目标 App 是否持有存储权限决定，
+        见 PhotoBackupTask 里的自适应逻辑。
+    -->
+
+    <application
+        android:allowBackup="true"
+        android:icon="@drawable/ic_launcher"
+        android:label="@string/app_name"
+        android:supportsRtl="true">
+
+        <!-- Xposed 模块声明：LSPosed / Xposed Installer 依据这些 meta-data 识别模块 -->
+        <meta-data
+            android:name="xposedmodule"
+            android:value="true" />
+        <meta-data
+            android:name="xposeddescription"
+            android:value="给指定应用注入照片自动备份（打包 zip 并上传服务器），见 PhotoBackupEntry.TARGET_PACKAGE" />
+        <meta-data
+            android:name="xposedminversion"
+            android:value="82" />
+    </application>
+
+</manifest>

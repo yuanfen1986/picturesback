@@ -1,6 +1,8 @@
-# Gradle files
+# ---- build outputs ----
 .gradle/
+.kotlin/
 build/
+app/build/
 
 # Local configuration file (sdk path, etc)
 local.properties
@@ -13,7 +15,6 @@ captures/
 .externalNativeBuild/
 .cxx/
 *.aab
-*.apk
 output-metadata.json
 
 # IntelliJ
@@ -32,3 +33,12 @@ google-services.json
 
 # Android Profiling
 *.hprof
+
+# ---- LSPatch artifacts (APK 产物与目标包，私有，不上传) ----
+out/
+target/
+test_out/
+*.apk
+
+# ---- third-party tools (重新下载即可) ----
+tools/
